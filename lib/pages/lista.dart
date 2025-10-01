@@ -2,7 +2,7 @@ import '../class/tb_usuario2.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
-
+import 'package:listadeusuarios/class/ip.dart';
 
 class Listahomeusuario extends StatefulWidget {
   const Listahomeusuario({super.key});
@@ -24,7 +24,7 @@ class _ListahomeusuarioState extends State<Listahomeusuario> {
   }
 
   void BuscaUsuario() async{
-    final url = Uri.parse("http://localhost:8080/api/usuarios");
+    final url = Uri.parse("${APIIP.enderecoip}/api/usuarios");
     http.Response response = await http.get(url);
     if(response.statusCode == 200){
       setState(() {

@@ -1,11 +1,17 @@
 import 'package:flutter/services.dart';
 import 'package:listadeusuarios/pages/cadastro.dart';
 import 'package:listadeusuarios/pages/lista.dart';
-
+import 'class/ip.dart';
 import 'class/tb_usuario.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
+
+
+
+// ANTES DE RODAR O PROJETO, ATUALIZE O ENDEREÇO DA API NA CLASSE APIIP NO ARQUIVO IP.DART
+
+
 
 void main(){
   runApp(const MaterialApp(home: ListaHome(),debugShowCheckedModeBanner: false,));
@@ -40,7 +46,8 @@ class _ListaHomeState extends State<ListaHome> {
   }
 
   void BuscaUsuario() async{
-    final url = Uri.parse("http://localhost:8080/api/usuarios");
+    print("Realizar a busca da api");
+    final url = Uri.parse("${APIIP.enderecoip}/api/usuarios");
     http.Response response = await http.get(url);
     if(response.statusCode == 200){
       setState(() {

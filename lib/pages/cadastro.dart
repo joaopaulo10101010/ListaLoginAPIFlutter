@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:listadeusuarios/class/ip.dart';
 
 class CadastroPage extends StatefulWidget {
   const CadastroPage({super.key});
@@ -19,7 +20,7 @@ class _CadastroPageState extends State<CadastroPage> {
     void CadastrarAPI() async{
       try{
           dynamic corpo = 
-          {
+          { 
             "cpf": controllercpf.text,
             "nome": controllernome.text,
             "email": controlleremail.text,
@@ -27,7 +28,7 @@ class _CadastroPageState extends State<CadastroPage> {
             "usuario": controllerusuario.text
           };
 
-        final url = Uri.parse("http://localhost:8080/api/usuarios/cadastro");
+        final url = Uri.parse("${APIIP.enderecoip}/api/usuarios/cadastro");
         http.Response response = await http.post(url, headers: {"Content-Type": "application/json"}, body: json.encode(corpo));
         print("Os status da api: ${response.statusCode}");
       }
